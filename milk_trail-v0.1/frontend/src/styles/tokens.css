@@ -1,0 +1,147 @@
+:root {
+  --font-body: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+
+  --color-primary: #2457c5;
+  --color-primary-hover: #1c459e;
+  --color-primary-soft: #e0e9fb;
+  --color-primary-border: #b3c8f0;
+  --color-primary-text: #ffffff;
+
+  --color-route: #d9480f;
+  --color-route-soft: #ffe8dc;
+
+  --color-success: #17784a;
+  --color-success-soft: #d8f0e2;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fff0cf;
+  --color-error: #b3261e;
+  --color-error-soft: #fbdedb;
+  --color-info: #2457c5;
+  --color-info-soft: #e0e9fb;
+
+  --color-bg: #f3f6fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f8faff;
+  --color-surface-sunken: #e6ecf6;
+  --color-border: #d6dfee;
+  --color-border-strong: #aebbd3;
+  --color-control-border: #8797b5;
+  --color-focus: #2457c5;
+
+  --color-text: #12203a;
+  --color-text-muted: #4a5a78;
+  --color-text-soft: #76849f;
+  --color-overlay: rgba(8, 20, 26, 0.55);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --shadow-sm: 0 1px 2px rgba(10, 30, 40, 0.08);
+  --shadow-md: 0 6px 18px rgba(10, 30, 40, 0.1);
+  --shadow-lg: 0 18px 44px rgba(10, 30, 40, 0.18);
+
+  --header-height: 4rem;
+  --container-width: 80rem;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 160ms;
+  --field-bg: var(--color-surface);
+}
+
+:root[data-theme='dark'] {
+  --color-primary: #7fa6f5;
+  --color-primary-hover: #a2bef8;
+  --color-primary-soft: #16264a;
+  --color-primary-border: #2b4585;
+  --color-primary-text: #0a1a3d;
+
+  --color-route: #ff8a4c;
+  --color-route-soft: #3a2012;
+
+  --color-success: #5bd394;
+  --color-success-soft: #0f3323;
+  --color-warning: #f2b44d;
+  --color-warning-soft: #3a2a0a;
+  --color-error: #ff8f86;
+  --color-error-soft: #3d1613;
+  --color-info: #7fa6f5;
+  --color-info-soft: #16264a;
+
+  --color-bg: #0a1020;
+  --color-surface: #111a30;
+  --color-surface-raised: #18233f;
+  --color-surface-sunken: #0b1325;
+  --color-border: #26345a;
+  --color-border-strong: #3a4d7d;
+  --color-control-border: #5a73a8;
+  --color-focus: #a2bef8;
+
+  --color-text: #e8eefb;
+  --color-text-muted: #a9b7d6;
+  --color-text-soft: #7f8fb3;
+  --color-overlay: rgba(2, 8, 11, 0.7);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-primary: #7fa6f5;
+    --color-primary-hover: #a2bef8;
+    --color-primary-soft: #16264a;
+    --color-primary-border: #2b4585;
+    --color-primary-text: #0a1a3d;
+    --color-route: #ff8a4c;
+    --color-route-soft: #3a2012;
+    --color-success: #5bd394;
+    --color-success-soft: #0f3323;
+    --color-warning: #f2b44d;
+    --color-warning-soft: #3a2a0a;
+    --color-error: #ff8f86;
+    --color-error-soft: #3d1613;
+    --color-info: #7fa6f5;
+    --color-info-soft: #16264a;
+    --color-bg: #0a1020;
+    --color-surface: #111a30;
+    --color-surface-raised: #18233f;
+    --color-surface-sunken: #0b1325;
+    --color-border: #26345a;
+    --color-border-strong: #3a4d7d;
+    --color-control-border: #5a73a8;
+    --color-focus: #a2bef8;
+    --color-text: #e8eefb;
+    --color-text-muted: #a9b7d6;
+    --color-text-soft: #7f8fb3;
+    --color-overlay: rgba(2, 8, 11, 0.7);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+  }
+}
