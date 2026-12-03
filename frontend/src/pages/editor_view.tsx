@@ -93,6 +93,17 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
     set_form(form_from_slide(selected));
     set_errors({});
     set_editing(true);
+    window.setTimeout(() => {
+      const form_box = document.querySelector<HTMLElement>('.editor_form');
+      form_box?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      form_box?.querySelector<HTMLElement>('input, textarea, select')?.focus({ preventScroll: true });
+    }, 60);
+  };
+
+  const cancel_edit = () => {
+    set_editing(false);
+    set_form(null);
+    set_errors({});
   };
 
   const save = () =>
@@ -206,10 +217,12 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
           Length <strong>{deck.length}</strong>
         </span>
         {deck.category ? <span className="strip_item">{deck.category}</span> : null}
-        <span className={`strip_item strip_${integrity.ok ? 'good' : 'bad'}`}>
-          <Icon name={integrity.ok ? 'check' : 'alert'} size={14} />
-          {integrity.ok ? 'List Is Healthy' : 'List Needs Repair'}
-        </span>
+        {integrity.ok ? null : (
+          <span className="strip_item strip_bad">
+            <Icon name="alert" size={14} />
+            List Needs Repair
+          </span>
+        )}
       </div>
 
       {slides.length === 0 ? (
@@ -222,7 +235,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
         <Button variant="primary" icon="plus" onClick={() => set_adding(true)} disabled={busy !== null}>
           Add
         </Button>
-        <Button icon="save" onClick={() => void save()} disabled={!editing || !dirty} loading={busy === 'save'} loading_label="Saving..." title={!editing ? 'Press Edit First' : !dirty ? 'No Changes To Save' : undefined}>
+        <Button icon="save" onClick={() => void save()} disabled={!editing} loading={busy === 'save'} loading_label="Saving..." title={!editing ? 'Press Edit First' : undefined}>
           Save
         </Button>
         <Button icon="edit" onClick={start_edit} disabled={!selected || editing || busy !== null} title={!selected ? none_selected_reason : undefined}>
@@ -257,6 +270,16 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
           ) : (
             <p className="editor_note">{selected ? 'Press Edit To Change This Slide.' : 'The Editor Opens When You Select A Slide And Press Edit.'}</p>
           )}
+          {editing && form ? (
+            <div className="form_actions">
+              <Button variant="primary" icon="save" onClick={() => void save()} loading={busy === 'save'} loading_label="Saving...">
+                Save
+              </Button>
+              <Button onClick={cancel_edit} disabled={busy === 'save'}>
+                Cancel
+              </Button>
+            </div>
+          ) : null}
         </div>
       </div>
 

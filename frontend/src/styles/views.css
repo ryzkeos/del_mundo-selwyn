@@ -84,16 +84,19 @@
 }
 
 .chain {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
-  gap: var(--space_4) 2.2rem;
-  padding: var(--space_2) 1.4rem var(--space_2) 0;
+  display: flex;
+  gap: 2.2rem;
+  overflow-x: auto;
+  padding: var(--space_4) var(--space_3);
+  scroll-snap-type: x proximity;
 }
 
 .chain_item {
   position: relative;
   display: flex;
-  min-width: 0;
+  flex: 0 0 12rem;
+  width: 12rem;
+  scroll-snap-align: start;
 }
 
 .chain_link {
@@ -105,9 +108,13 @@
 }
 
 .chain_skeleton {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
-  gap: var(--space_4);
+  display: flex;
+  gap: 2.2rem;
+  overflow: hidden;
+}
+
+.chain_skeleton > * {
+  flex: 0 0 12rem;
 }
 
 .node {
@@ -201,17 +208,6 @@
   color: var(--text_muted);
 }
 
-.node_badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.05rem 0.5rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius_pill);
-  color: var(--accent);
-  font-weight: 700;
-}
-
 .node_title {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -255,30 +251,6 @@
 .node_arrow {
   display: inline-flex;
   color: var(--accent);
-}
-
-.node_null {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: var(--space_1);
-  width: 100%;
-  min-height: 9.5rem;
-  border: 2px dashed var(--border_strong);
-  border-radius: var(--radius_m);
-  color: var(--text_muted);
-  text-align: center;
-}
-
-.node_null span {
-  font-family: var(--font_mono);
-  font-size: var(--text_lg);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-}
-
-.node_null small {
-  font-size: var(--text_xs);
 }
 
 .action_bar {
@@ -802,23 +774,6 @@
   }
 }
 
-@media (max-width: 32rem) {
-  .chain {
-    gap: 2.2rem var(--space_4);
-    padding-right: 0;
-  }
-
-  .chain_link {
-    top: auto;
-    right: 50%;
-    bottom: -1.95rem;
-    transform: translateX(50%) rotate(90deg);
-  }
-
-  .action_bar_quiet > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-}
 
 .stage::after {
   content: '';
@@ -827,4 +782,16 @@
   height: 38%;
   background: radial-gradient(90% 100% at 50% 130%, color-mix(in srgb, var(--slide_accent) 24%, transparent), transparent 70%);
   pointer-events: none;
+}
+
+.form_actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: var(--space_3);
+}
+
+@media (max-width: 32rem) {
+  .action_bar_quiet > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
