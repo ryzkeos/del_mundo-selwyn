@@ -5,19 +5,19 @@ Requires Node.js 22.13 or newer.
 ## Backend
 
 ```
-cd backend
+cd linked-list/backend
 npm install
 cp .env.example .env
 npm run seed
 npm run dev
 ```
 
-The api listens on port 4027. The database is created at `backend/data/creamline_deck.sqlite` and the session secret at `backend/data/session_secret`.
+The api listens on port 4027. The database is created at `linked-list/backend/data/creamline_deck.sqlite` and the session secret at `linked-list/backend/data/session_secret`.
 
 ## Frontend
 
 ```
-cd frontend
+cd linked-list/frontend
 npm install
 npm run dev
 ```
@@ -27,11 +27,11 @@ The app opens on port 6027 and proxies `/api` to port 4027.
 ## Production
 
 ```
-cd frontend && npm run build
+cd linked-list/frontend && npm run build
 cd ../backend && npm run build && npm start
 ```
 
-The backend serves `frontend/dist` on port 4027.
+The backend serves `linked-list/frontend/dist` on port 4027.
 
 ## Seed Scripts
 
@@ -44,7 +44,7 @@ Default admin: admin@local.com / admin777 (John Ruenz). Change it in `.env` for 
 ## Tests
 
 ```
-cd backend
+cd linked-list/backend
 npm test
 npm run typecheck
 ```
