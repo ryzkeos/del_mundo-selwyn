@@ -38,14 +38,7 @@ export function NodeChain({ slides, selected_id, flash_id, onSelect }: NodeChain
           >
             <span className="node_top">
               <span className="node_address">{address(slide.id)}</span>
-              {index === 0 ? (
-                <span className="node_badge">
-                  <Icon name="star" size={12} />
-                  Head
-                </span>
-              ) : (
-                <span className="node_position">Slide {index + 1}</span>
-              )}
+              <span className="node_position">Slide {index + 1}</span>
             </span>
             <span className="node_title" title={slide.title}>
               {slide.title}
@@ -62,17 +55,13 @@ export function NodeChain({ slides, selected_id, flash_id, onSelect }: NodeChain
               <strong>{address(slide.next_id)}</strong>
             </span>
           </button>
-          <span className="chain_link" aria-hidden="true">
-            <Icon name="arrow_right" size={22} />
-          </span>
+          {index < slides.length - 1 ? (
+            <span className="chain_link" aria-hidden="true">
+              <Icon name="arrow_right" size={22} />
+            </span>
+          ) : null}
         </div>
       ))}
-      <div className="chain_item" role="listitem">
-        <div className="node_null">
-          <span>NULL</span>
-          <small>End Of The List</small>
-        </div>
-      </div>
     </div>
   );
 }
