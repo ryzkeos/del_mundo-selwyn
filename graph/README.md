@@ -41,7 +41,7 @@ Items, prices, stock and reviews created by the seed are sample data.
 ## Structure
 
 ```
-milk_trail-v0.1/
+graph/
   backend/   express, sqlite, road graph (a star routing)
   frontend/  react, typescript, vite, leaflet
 ```
