@@ -5,7 +5,8 @@ import { StoreMap, type MapPin, type MapRoute } from '../components/stores/store
 import { ItemBlock, OverallSummary } from '../components/dairy/item_results';
 import { SeekerDetails } from '../components/dairy/seeker_details';
 import { ShoppingList } from '../components/dairy/shopping_list';
-import { Banner, EmptyState } from '../components/ui/feedback';
+import { StoreCard } from '../components/stores/store_card';
+import { Banner, EmptyState, Skeleton } from '../components/ui/feedback';
 import { use_auth } from '../context/auth_context';
 import { use_toast } from '../context/toast_context';
 import { error_message, http, query_string } from '../lib/api';
@@ -13,7 +14,7 @@ import { use_seeker, type DairyItemResult, type DairySearchResponse } from '../l
 import { item_color } from '../lib/item_colors';
 import { use_document_title } from '../lib/hooks';
 import { use_origin } from '../lib/origin';
-import type { Optimize, RouteResult, TravelMode } from '../lib/types';
+import type { Marker, Optimize, RouteResult, SearchResult, Store, TravelMode } from '../lib/types';
 
 type Status = DairySearchResponse['origin']['status'];
 
@@ -32,6 +33,13 @@ export function DairyFinderPage() {
   const [errors, set_errors] = useState<Record<string, string>>({});
   const [status, set_status] = useState<Status>('none');
   const [route_map, set_route_map] = useState<Record<string, RouteResult | null>>({});
+  const [sellers, set_sellers] = useState<Store[]>([]);
+  const [seller_markers, set_seller_markers] = useState<Marker[]>([]);
+  const [seller_total, set_seller_total] = useState(0);
+  const [seller_pages, set_seller_pages] = useState(1);
+  const [seller_page, set_seller_page] = useState(1);
+  const [sellers_loading, set_sellers_loading] = useState(true);
+  const [highlight, set_highlight] = useState<string | null>(null);
   const route_cache = useRef(new Map<string, RouteResult | null>());
   const latest = useRef({ items: seeker.items, origin, mode, optimize, results });
   latest.current = { items: seeker.items, origin, mode, optimize, results };
@@ -95,6 +103,31 @@ export function DairyFinderPage() {
     const ids = Object.keys(latest.current.results);
     if (ids.length > 0) void find(ids);
   }, [origin_key, mode, find]);
+
+  useEffect(() => {
+    set_seller_page(1);
+  }, [origin_key, mode]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    set_sellers_loading(true);
+    http
+      .get<SearchResult>(`/stores${query_string({ page: seller_page, page_size: 8, lat: origin?.lat, lng: origin?.lng, mode, optimize })}`, controller.signal)
+      .then(result => {
+        set_sellers(current => (seller_page === 1 ? result.data : [...current, ...result.data]));
+        set_seller_markers(result.markers);
+        set_seller_total(result.total);
+        set_seller_pages(result.pages);
+        if (result.origin) set_status(current => (Object.keys(latest.current.results).length === 0 ? result.origin!.status : current));
+      })
+      .catch(err => {
+        if (!controller.signal.aborted) toast.error(error_message(err));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) set_sellers_loading(false);
+      });
+    return () => controller.abort();
+  }, [origin_key, mode, optimize, seller_page, toast]);
 
   const rows = seeker.items.map((item, index) => {
     const result = results[item.id];
@@ -201,7 +234,33 @@ export function DairyFinderPage() {
           <ShoppingList items={seeker.items} errors={errors} busy={busy} on_change={seeker.set_items} on_find={find} />
           <div className="dairy-results" aria-live="polite">
             {searched.length === 0 ? (
-              <EmptyState icon={<Milk size={28} />} title="No Results Yet" message="Search for an item to see sellers and prices here." />
+              <section className="seller-list" aria-label="All Sellers">
+                <div className="seller-list-head">
+                  <h2>{origin ? 'Sellers Near You' : 'All Sellers'}</h2>
+                  {seller_total > 0 && <span>{seller_total} Listed</span>}
+                </div>
+                {sellers.length === 0 && sellers_loading ? (
+                  <>
+                    <Skeleton height="7rem" />
+                    <Skeleton height="7rem" />
+                  </>
+                ) : sellers.length === 0 ? (
+                  <EmptyState icon={<Milk size={28} />} title="No Sellers Yet" message="There are no sellers to show right now." />
+                ) : (
+                  <>
+                    <div className="store-list">
+                      {sellers.map(store => (
+                        <StoreCard key={store.id} store={store} mode={mode} has_origin={Boolean(origin)} selected={highlight === store.id} on_select={set_highlight} />
+                      ))}
+                    </div>
+                    {seller_page < seller_pages && (
+                      <button type="button" className="btn btn-outline seller-more" disabled={sellers_loading} onClick={() => set_seller_page(value => value + 1)}>
+                        {sellers_loading ? 'Loading' : 'Show More Sellers'}
+                      </button>
+                    )}
+                  </>
+                )}
+              </section>
             ) : (
               <>
                 <OverallSummary rows={summary_rows} />
@@ -225,7 +284,7 @@ export function DairyFinderPage() {
         </div>
         <div className="dairy-map">
           <div className="dairy-map-frame">
-            <StoreMap markers={[]} pins={pins} routes={routes} origin={origin} on_pick_origin={from_map} fit_key="dairy" label="Map of Selected Sellers" />
+            <StoreMap markers={seller_markers} selected_id={highlight} on_select={set_highlight} pins={pins} routes={routes} origin={origin} on_pick_origin={from_map} fit_key={`dairy|${seller_markers.length}|${pins.length}`} label="Map of Selected Sellers" />
           </div>
         </div>
       </div>
