@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, MapPinned, Phone, Store as StoreIcon } from 'lucide-react';
 import { EmptyState, Skeleton } from '../ui/feedback';
-import { Stars } from '../ui/stars';
 import { stock_label, type DairyItemResult, type DairyMatch } from '../../lib/dairy';
 import { format_distance, format_duration, format_price } from '../../lib/format';
 import { item_color } from '../../lib/item_colors';
@@ -24,17 +23,16 @@ function MatchOption({ match, quantity, active, has_origin, on_select }: { match
       <div className={`match-option${active ? ' match-option-active' : ''}`}>
         <button type="button" className="match-main" aria-pressed={active} onClick={on_select}>
           <span className="match-store">
-            <StoreIcon size={16} aria-hidden="true" />
             <span className="match-store-name">{match.store.name}</span>
             <span className={`badge ${match.store.isOpen ? 'badge-success' : ''}`}>{match.store.isOpen ? 'Open' : 'Closed'}</span>
           </span>
           <span className="match-product">
             {[match.productName, match.brand, match.sizeLabel].filter(Boolean).join(' · ')}
           </span>
-          <span className="match-numbers">
-            <strong>{format_price(match.total)}</strong>
-            <span className="match-muted">{quantity > 1 ? `${format_price(match.price)} Each` : 'Total'}</span>
-            <span className={match.enough ? 'match-stock' : 'match-stock match-stock-low'}>{stock_label(match, quantity)}</span>
+          <span className="match-price">{format_price(match.total)}</span>
+          <span className={match.enough ? 'match-stock' : 'match-stock match-stock-low'}>
+            {quantity > 1 ? `${format_price(match.price)} Each · ` : ''}
+            {stock_label(match, quantity)}
           </span>
           {has_origin && match.distanceM !== null && (
             <span className="match-trip">
@@ -56,7 +54,6 @@ function MatchOption({ match, quantity, active, has_origin, on_select }: { match
           <Link className="btn btn-ghost btn-sm" to={`/store/${match.store.id}`}>
             View Store
           </Link>
-          {match.store.reviewCount > 0 && <Stars value={match.store.averageRating} size={14} />}
         </div>
       </div>
     </li>
@@ -116,7 +113,7 @@ export function OverallSummary({ rows }: OverallSummaryProps) {
   const has_distance = found.some(row => row.match!.distanceM !== null);
   return (
     <section className="dairy-card dairy-overall" aria-label="Summary">
-      <dl className="overall-stats">
+      <dl className="overall-stats" style={{ ['--cols' as string]: has_distance ? 4 : 3 }}>
         <div>
           <dt>Items Found</dt>
           <dd>
