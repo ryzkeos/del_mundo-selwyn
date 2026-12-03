@@ -2,7 +2,7 @@
 
 Things other agents should reuse instead of recreating.
 
-## Backend (`backend/src`)
+## Backend (`linked-list/backend/src`)
 
 - `linked_list.ts`: the only place that changes `decks.head_id` and `slides.next_id`. Exports get_deck, traverse, insert_slide, remove_slide, move_slide, reverse_deck, update_slide, verify_deck. Every mutation runs in a transaction and returns a pointer `trace`
 - `database.ts`: the only place that opens sqlite. Exports db, transaction(), migrations by `PRAGMA user_version`. Add schema changes as a new migration, never edit an old one
@@ -12,7 +12,7 @@ Things other agents should reuse instead of recreating.
 - `server.ts`: `create_server()` used by `index.ts` and the api tests
 - `seed.ts`, `seed_data.ts`: `seed`, `seed:info`, `seed:reset`
 
-## Frontend (`frontend/src`)
+## Frontend (`linked-list/frontend/src`)
 
 - `lib/api.ts`: the only place that calls fetch
 - `lib/format.ts`: show, format_money, format_temperature, plural, format_shelf_life, format_day, address, initial_of
