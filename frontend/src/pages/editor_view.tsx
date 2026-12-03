@@ -4,14 +4,13 @@ import { Button, IconButton } from '../components/button';
 import { DeckDialog } from '../components/deck_dialog';
 import { Icon } from '../components/icons';
 import { NodeChain } from '../components/node_chain';
-import { PointerLog } from '../components/pointer_log';
 import { SlideFormFields } from '../components/slide_form';
 import { SlideStage } from '../components/slide_stage';
 import { ChainSkeleton, Skeleton, StatePanel } from '../components/state_panel';
 import { use_ui } from '../context/ui_context';
 import { use_workspace } from '../context/workspace_context';
 import { api, error_message } from '../lib/api';
-import { address, plural } from '../lib/format';
+import { plural } from '../lib/format';
 import { use_router } from '../lib/router';
 import { body_from_form, form_from_slide, preview_from_form, same_form, validate_form, type FormErrors, type SlideForm } from '../lib/slide_form';
 import type { DeckPayload, MutationPayload } from '../lib/types';
@@ -28,8 +27,6 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
   const [form, set_form] = useState<SlideForm | null>(null);
   const [errors, set_errors] = useState<FormErrors>({});
   const [busy, set_busy] = useState<string | null>(null);
-  const [trace, set_trace] = useState<string[]>([]);
-  const [trace_label, set_trace_label] = useState('');
   const [adding, set_adding] = useState(false);
   const [renaming, set_renaming] = useState(false);
 
@@ -69,10 +66,8 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
     set_errors({});
   };
 
-  const show_result = (result: MutationPayload, label: string) => {
+  const show_result = (result: MutationPayload) => {
     apply_deck(result);
-    set_trace(result.trace);
-    set_trace_label(label);
     if (result.focus_id !== null) set_flash_id(result.focus_id);
   };
 
@@ -116,7 +111,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
         return;
       }
       const result = await api.update_slide(selected.id, body_from_form(form));
-      show_result(result, `Edited ${address(selected.id)}`);
+      show_result(result);
       set_editing(false);
       set_form(null);
       notify('success', 'Slide Saved. The Pointers Did Not Change.');
@@ -134,7 +129,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
     if (!approved) return;
     await run('delete', async () => {
       const result = await api.delete_slide(target.id);
-      show_result(result, `Deleted ${address(target.id)}`);
+      show_result(result);
       set_selected_id(null);
       set_editing(false);
       set_form(null);
@@ -146,18 +141,18 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
     run('earlier', async () => {
       if (!selected || index < 1) return;
       const after_id = index === 1 ? null : slides[index - 2]!.id;
-      show_result(await api.move_slide(selected.id, after_id), `Moved ${address(selected.id)} earlier`);
+      show_result(await api.move_slide(selected.id, after_id));
     });
 
   const move_later = () =>
     run('later', async () => {
       if (!selected || index === -1 || index >= slides.length - 1) return;
-      show_result(await api.move_slide(selected.id, slides[index + 1]!.id), `Moved ${address(selected.id)} later`);
+      show_result(await api.move_slide(selected.id, slides[index + 1]!.id));
     });
 
   const reverse = () =>
     run('reverse', async () => {
-      show_result(await api.reverse(deck.id), 'Reversed the list');
+      show_result(await api.reverse(deck.id));
       notify('success', 'The List Was Reversed');
     });
 
@@ -179,7 +174,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
 
   const added = (result: MutationPayload) => {
     set_adding(false);
-    show_result(result, `Added ${address(result.focus_id)}`);
+    show_result(result);
     const created = result.slides.find((slide) => slide.id === result.focus_id);
     if (created) {
       set_selected_id(created.id);
@@ -208,22 +203,14 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
         </div>
       </header>
 
-      <div className="pointer_strip" role="status">
-        <span className="strip_item">
-          <Icon name="star" size={14} />
-          Head <strong>{address(deck.head_id)}</strong>
-        </span>
-        <span className="strip_item">
-          Length <strong>{deck.length}</strong>
-        </span>
-        {deck.category ? <span className="strip_item">{deck.category}</span> : null}
-        {integrity.ok ? null : (
+      {integrity.ok ? null : (
+        <div className="pointer_strip" role="status">
           <span className="strip_item strip_bad">
             <Icon name="alert" size={14} />
             List Needs Repair
           </span>
-        )}
-      </div>
+        </div>
+      )}
 
       {slides.length === 0 ? (
         <StatePanel kind="empty" title="Head Points To NULL" message="This list has no slides yet. The first slide you add becomes the head." action={<Button variant="primary" icon="plus" onClick={() => set_adding(true)}>Add The First Slide</Button>} />
@@ -282,8 +269,6 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
           ) : null}
         </div>
       </div>
-
-      <PointerLog trace={trace} label={trace_label} />
 
       {adding ? <AddSlideDialog deck={deck} selected_id={selected?.id ?? null} selected_title={selected?.title ?? null} onClose={() => set_adding(false)} onAdded={added} /> : null}
       {renaming ? (
