@@ -306,66 +306,6 @@
   }
 }
 
-.pointer_log {
-  display: grid;
-  gap: var(--space_3);
-  padding: var(--space_4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius_m);
-  background: var(--surface_2);
-}
-
-.pointer_head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space_2);
-  color: var(--accent);
-}
-
-.pointer_head h3 {
-  font-size: var(--text_md);
-  color: var(--text);
-}
-
-.pointer_label {
-  margin-left: auto;
-  color: var(--text_muted);
-  font-size: var(--text_xs);
-}
-
-.pointer_empty {
-  color: var(--text_muted);
-  font-size: var(--text_sm);
-}
-
-.pointer_steps {
-  display: grid;
-  gap: var(--space_1);
-  max-height: 11rem;
-  overflow-y: auto;
-  counter-reset: step;
-}
-
-.pointer_steps li {
-  display: flex;
-  gap: var(--space_3);
-  counter-increment: step;
-  font-size: var(--text_sm);
-}
-
-.pointer_steps li::before {
-  content: counter(step);
-  min-width: 1.4rem;
-  color: var(--text_muted);
-  text-align: right;
-}
-
-.pointer_steps code {
-  font-family: var(--font_mono);
-  overflow-wrap: anywhere;
-}
-
 .stage {
   container-type: inline-size;
   position: relative;
