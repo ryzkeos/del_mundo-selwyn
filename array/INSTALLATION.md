@@ -10,12 +10,12 @@ How to set up and run Fresh Dairy.
 ## Backend
 
 ```bash
-cd backend
+cd array/backend
 npm install
 cp .env.example .env
 ```
 
-Set `JWT_SECRET` to a random string of at least 32 characters in `backend/.env`, then:
+Set `JWT_SECRET` to a random string of at least 32 characters in `array/backend/.env`, then:
 
 ```bash
 npm run seed
@@ -26,14 +26,14 @@ npm run dev
 - `npm run seed` creates the admin account. The defaults are John Ruenz, admin@local.com and admin777, and they can be changed with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`.
 - `npm run seed:info` loads the mock information: categories, products, two customers and sample orders.
 - `npm run seed:reset` wipes the whole database. Run `npm run seed` after it to create the admin again.
-- The database is `backend/data/fresh_dairy.sqlite`.
+- The database is `array/backend/data/fresh_dairy.sqlite`.
 
 ## Frontend
 
 In a second terminal:
 
 ```bash
-cd frontend
+cd array/frontend
 npm install
 cp .env.example .env
 npm run dev
