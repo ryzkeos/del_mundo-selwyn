@@ -12,7 +12,7 @@ The admin runs the shop. The admin puts the product information with the price, 
 
 The site has two roles, which are admin and customer. Anyone can browse the shop, and an account is needed to place an order. Every account has a profile page with an editable name, email and phone, a password change and a photo with a crop dialog.
 
-The database starts empty. `npm run seed` creates the admin account, `npm run seed:info` loads the mock categories, products, customers and orders, and `npm run seed:reset` wipes everything. The setup steps are in `INSTALLATION.md`.
+The database starts empty. `npm run seed` creates the admin account, `npm run seed:info` loads the mock categories, products, customers and orders, and `npm run seed:reset` wipes everything. The setup steps are in `../docs/array/INSTALLATION.md`.
 
 ## Credits
 

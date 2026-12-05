@@ -19,7 +19,7 @@ Process steps are general guidance. Always follow your local food safety rules.
 
 ## Usage
 
-1. Log in. A first admin is created by the seed (see INSTALLATION.md). New people can sign up as regular users.
+1. Log in. A first admin is created by the seed (see ../docs/tree/INSTALLATION.md). New people can sign up as regular users.
 2. Open a product group, then a product, and choose an option at each decision.
 3. Read the information cards above the tree and tick off the steps.
 4. At the final result, press Save This Pathway to keep it under My Pathways.
