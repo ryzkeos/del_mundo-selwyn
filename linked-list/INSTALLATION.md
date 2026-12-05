@@ -12,7 +12,7 @@ npm run seed
 npm run dev
 ```
 
-The api listens on port 4027. The database is created at `linked-list/backend/data/creamline_deck.sqlite` and the session secret at `linked-list/backend/data/session_secret`.
+The api listens on port 4061. The database is created at `linked-list/backend/data/creamline_deck.sqlite` and the session secret at `linked-list/backend/data/session_secret`.
 
 ## Frontend
 
@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-The app opens on port 6027 and proxies `/api` to port 4027.
+The app opens on port 6061 and proxies `/api` to port 4061.
 
 ## Production
 
@@ -31,7 +31,7 @@ cd linked-list/frontend && npm run build
 cd ../backend && npm run build && npm start
 ```
 
-The backend serves `linked-list/frontend/dist` on port 4027.
+The backend serves `linked-list/frontend/dist` on port 4061.
 
 ## Seed Scripts
 

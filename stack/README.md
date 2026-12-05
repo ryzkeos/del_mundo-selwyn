@@ -10,7 +10,7 @@ Admins see a Next button on the board. It opens the input page, where they pick 
 
 The system is local first. All data lives in a SQLite file on your own machine, nothing is loaded from the internet at runtime and the session secret is created on the first run if you do not set one. Picks and saved summaries stay in your browser. It works with no internet and on a local network. Prices are in Philippine pesos, nutrition is per 100 g and storage is at 4 degrees by default.
 
-The database starts empty. In the backend folder, `npm run seed` creates the admin account (admin@local.com, admin777, John Ruenz by default), `npm run seed:info` loads sample data (4 categories, 8 brands, 18 products and about 50 batches, all made up, with dates set relative to today) and `npm run seed:reset` deletes everything. The backend listens on 0.0.0.0:4026 and the frontend on 0.0.0.0:6026.
+The database starts empty. In the backend folder, `npm run seed` creates the admin account (admin@local.com, admin777, John Ruenz by default), `npm run seed:info` loads sample data (4 categories, 8 brands, 18 products and about 50 batches, all made up, with dates set relative to today) and `npm run seed:reset` deletes everything. The backend listens on 0.0.0.0:4062 and the frontend on 0.0.0.0:6062.
 
 ## Installation
 
@@ -33,7 +33,7 @@ npm run dev
 
 ## Usage
 
-- Open http://localhost:6026 and press Start.
+- Open http://localhost:6062 and press Start.
 - On the board, star products, then press OK for the summary and Save Summary to keep it.
 - Log in as the admin to see Next, the input page and the edit and delete buttons.
 - Open Expiry Watch from the header to see what is close to expiry.

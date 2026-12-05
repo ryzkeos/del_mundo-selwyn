@@ -26,7 +26,7 @@ See [INSTALLATION.md](INSTALLATION.md).
 ## Usage
 
 1. Run `npm run seed:info` in `backend/`. It imports roads and shops from `backend/osm/`, creates the accounts and dairy categories, and lists a seller with dairy items for every shop found.
-2. Start the backend and frontend, then open http://localhost:6031.
+2. Start the backend and frontend, then open http://localhost:6060.
 
 Demo logins after seeding:
 

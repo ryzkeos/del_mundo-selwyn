@@ -20,7 +20,8 @@ const file_env = load_env_file();
 const read = (key, fallback) => process.env[key] || file_env[key] || fallback;
 
 export const config = {
-  port: Number(read('PORT', '4028')),
+  port: Number(read('PORT', '4063')),
+  frontend_port: Number(read('FRONTEND_PORT', '6063')),
   host: '0.0.0.0',
   db_path: read('DATABASE_PATH', path.join(ROOT, 'backend', 'data', 'dairy_pathway.sqlite')),
   uploads_dir: read('UPLOADS_PATH', path.join(ROOT, 'backend', 'data', 'uploads')),
