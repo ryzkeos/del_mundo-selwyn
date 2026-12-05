@@ -5,10 +5,10 @@ coverage/
 .env
 .env.*
 !.env.example
-linked-list/backend/data/*.sqlite
-linked-list/backend/data/*.sqlite-shm
-linked-list/backend/data/*.sqlite-wal
-linked-list/backend/data/session_secret
+backend/data/*.sqlite
+backend/data/*.sqlite-shm
+backend/data/*.sqlite-wal
+backend/data/session_secret
 *.log
 *.local
 *.tsbuildinfo
