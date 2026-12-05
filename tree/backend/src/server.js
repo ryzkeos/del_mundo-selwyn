@@ -19,7 +19,7 @@ const SECURITY_HEADERS = {
   'referrer-policy': 'same-origin',
   'x-frame-options': 'DENY',
   'content-security-policy':
-    "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors '6063'; base-uri 'self'; form-action 'self'"
 };
 
 function apply_cors(req, res) {
@@ -67,7 +67,7 @@ async function handle(req, res) {
   await entry.handler({ req, res, url, params, user });
 }
 
-const server = http.createServer(async (req, res) => {
+async function on_request(req, res) {
   try {
     await handle(req, res);
   } catch (error) {
@@ -78,10 +78,13 @@ const server = http.createServer(async (req, res) => {
     console.error('Request failed:', req.method, req.url, error?.message);
     send_json(res, 500, { error: { code: 'server_error', message: 'Something went wrong. Try again.' } });
   }
-});
+}
 
 await ensure_seed();
 purge_expired_sessions();
-server.listen(config.port, config.host, () => {
-  console.log(`Dairy Pathway is running on http://localhost:${config.port}`);
+http.createServer(on_request).listen(config.port, config.host, () => {
+  console.log(`Dairy Pathway api is running on http://localhost:${config.port}`);
+});
+http.createServer(on_request).listen(config.frontend_port, config.host, () => {
+  console.log(`Dairy Pathway app is running on http://localhost:${config.frontend_port}`);
 });

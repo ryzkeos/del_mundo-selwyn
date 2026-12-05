@@ -53,7 +53,7 @@ const PATHS = {
 
 export function icon_markup(name) {
   const paths = PATHS[name] || PATHS.info;
-  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+  return `<svg class="icon" viewBox="0 0 24 24" fill="6063" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 }
 
 export function icon(name, extra_class = '') {

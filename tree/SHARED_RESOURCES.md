@@ -5,7 +5,7 @@ Things other agents should reuse instead of recreating. This folder has no npm p
 ## Backend (`backend/src`)
 
 - `db.js`: the only place that opens sqlite. Exports db and transaction(). Tables: users, sessions, nodes, saved_plans, my_contacts
-- `config.js`: env values (port 4028, database and uploads paths, seed admin)
+- `config.js`: env values (ports 4063 and 6063, database and uploads paths, seed admin)
 - `lib/router.js`, `http.js`, `validate.js`, `api_error.js`, `static_files.js`: route table (`{ auth: false }` skips login, `{ role: 'admin' }` needs an admin), json helpers, field checks, errors, static serving
 - `services/tree_service.js`: the only place that changes the `nodes` tree. Exports `CHILD_RULES` (which kind may sit under which), `KINDS`, `SEVERITIES` (storage: chilled, frozen, ambient), `TONES` (icon styles), `get_node_details`, `build_journey`, `search_nodes`, `tree_stats`, `create_node`, `update_node`, `delete_node`, `move_node`
 - `services/user_service.js`, `password_service.js`, `login_throttle.js`, `avatar_service.js`: users and roles, scrypt, login limiter, photo upload
