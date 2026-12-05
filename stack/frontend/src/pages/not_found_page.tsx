@@ -11,7 +11,7 @@ export function NotFoundPage() {
       message="This page does not exist or was moved."
       action={
         <Link to="/browse" className="button button_primary">
-          Go to Genres
+          Go to Products
         </Link>
       }
     />
