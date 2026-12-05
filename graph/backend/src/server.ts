@@ -32,7 +32,7 @@ app.use(cors({
 const limiter = rateLimit({
   windowMs: config.rateLimit.windowMs,
   max: config.rateLimit.maxRequests,
-  message: { code: 'RATE_LIMITED', message: 'Too many requests, please try again later' },
+  message: { code: 'RATE_LIMITED', message: 'Too Many Requests. Please Try Again Later' },
   standardHeaders: true,
   legacyHeaders: false,
 });
@@ -40,7 +40,7 @@ const limiter = rateLimit({
 const auth_limiter = rateLimit({
   windowMs: config.rateLimit.windowMs,
   max: config.rateLimit.maxAuthRequests,
-  message: { code: 'RATE_LIMITED', message: 'Too many attempts, please try again later' },
+  message: { code: 'RATE_LIMITED', message: 'Too Many Attempts. Please Try Again Later' },
   standardHeaders: true,
   legacyHeaders: false,
   skip: req => req.path === '/logout' || req.path === '/me',

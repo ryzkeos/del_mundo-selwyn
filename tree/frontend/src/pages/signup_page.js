@@ -42,9 +42,9 @@ export function mount_signup_page(container) {
   container.replaceChildren(
     auth_card({
       title: 'Create Account',
-      subtitle: 'Join to save pathways and keep your own suppliers.',
+      subtitle: 'Save Your Product Guides and Suppliers',
       form,
-      footer: ['Already registered? ', h('a', { href: '/login', data_link: true }, 'Log In')]
+      footer: ['Already Have an Account? ', h('a', { href: '/login', data_link: true }, 'Log In')]
     })
   );
   first_name.input.focus();

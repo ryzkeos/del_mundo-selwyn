@@ -48,7 +48,7 @@ export function AuthField({ label, type, value, error, hint, autocomplete, autof
           type="button"
           className="icon_button icon_button_plain field_help"
           onClick={on_help}
-          aria-label="Show password rules"
+          aria-label="Show Password Rules"
           aria-haspopup="dialog"
         >
           <HelpIcon />
@@ -59,7 +59,7 @@ export function AuthField({ label, type, value, error, hint, autocomplete, autof
           type="button"
           className="icon_button icon_button_plain field_toggle"
           onClick={() => set_is_visible((current) => !current)}
-          aria-label={is_visible ? 'Hide password' : 'Show password'}
+          aria-label={is_visible ? 'Hide Password' : 'Show Password'}
           aria-pressed={is_visible}
         >
           {is_visible ? <EyeOffIcon /> : <EyeIcon />}
