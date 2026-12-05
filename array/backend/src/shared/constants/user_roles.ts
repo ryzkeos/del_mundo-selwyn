@@ -1,0 +1,10 @@
+export const USER_ROLES = ["admin", "customer"] as const;
+export type UserRole = (typeof USER_ROLES)[number];
+export const PAYMENT_METHODS = ["cod", "online"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+export const ORDER_STATUSES = ["pending", "preparing", "delivered", "cancelled"] as const;
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
+export const PAYMENT_STATUSES = ["unpaid", "paid", "refunded"] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+export const MAX_ORDER_LINES = 30;
+export const MAX_LINE_QUANTITY = 99;
