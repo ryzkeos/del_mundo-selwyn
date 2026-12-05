@@ -279,63 +279,6 @@
   font-size: var(--text_sm);
 }
 
-.auth_chain {
-  position: absolute;
-  bottom: 8%;
-  left: 50%;
-  display: flex;
-  gap: 2.6rem;
-  transform: translateX(-50%);
-  opacity: 0.55;
-}
-
-.auth_chain_node {
-  position: relative;
-  display: grid;
-  gap: 0.4rem;
-  width: 7rem;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid var(--border_strong);
-  border-radius: var(--radius_m);
-  background: var(--surface);
-  font-size: var(--text_xs);
-  font-weight: 700;
-  animation: node_glow 3s ease-in-out infinite;
-}
-
-.auth_chain_node i {
-  height: 0.35rem;
-  border-radius: var(--radius_pill);
-  background: var(--accent);
-}
-
-.auth_chain_node:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  width: 2.6rem;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--border_strong));
-}
-
-@keyframes node_glow {
-  0%,
-  100% {
-    border-color: var(--border_strong);
-  }
-  40% {
-    border-color: var(--accent);
-    box-shadow: 0 0 1.4rem var(--accent_soft);
-  }
-}
-
-@media (max-width: 52rem) {
-  .auth_chain {
-    display: none;
-  }
-}
-
 @media (max-width: 30rem) {
   .profile_name {
     display: none;
