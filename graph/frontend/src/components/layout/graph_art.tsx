@@ -15,7 +15,7 @@ const ROUTE = [15, 16, 11, 6, 7, 8, 3];
 
 export function GraphArt() {
   return (
-    <svg className="graph-art" viewBox="0 0 450 420" role="img" aria-label="A road network with the shortest route to a store highlighted" preserveAspectRatio="xMidYMid slice">
+    <svg className="graph-art" viewBox="0 0 450 420" role="img" aria-label="Dairy Store Map Illustration" preserveAspectRatio="xMidYMid slice">
       <g className="graph-edges">
         {EDGES.map(([a, b]) => (
           <line key={`${a}-${b}`} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} />

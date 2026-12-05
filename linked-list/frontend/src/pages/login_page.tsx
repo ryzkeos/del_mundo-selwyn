@@ -39,14 +39,6 @@ export function LoginPage() {
       <div className="auth_tools">
         <ThemeToggle />
       </div>
-      <div className="auth_chain" aria-hidden="true">
-        {['Cover', 'Product', 'Tips', 'Note'].map((name, index) => (
-          <span key={name} className="auth_chain_node" style={{ animationDelay: `${index * 0.6}s` }}>
-            <span>{name}</span>
-            <i />
-          </span>
-        ))}
-      </div>
       <form ref={form} className="auth_card" onSubmit={submit} noValidate aria-labelledby="auth_title">
         <div className="auth_title_block">
           <span className="auth_mark">

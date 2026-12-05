@@ -43,7 +43,7 @@ export function UsersPage() {
         message="Only admins can manage users."
         action={
           <Link to={user ? '/browse' : '/login'} className="button button_primary">
-            {user ? 'Go to Genres' : 'Log In'}
+            {user ? 'Go to Products' : 'Log In'}
           </Link>
         }
       />

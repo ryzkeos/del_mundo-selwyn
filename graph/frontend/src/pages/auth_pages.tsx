@@ -37,8 +37,8 @@ function AuthLayout({ title, subtitle, children, footer }: { title: string; subt
         <aside className="auth-art" aria-hidden="false">
           <GraphArt />
           <div className="auth-art-copy">
-            <h2>The Shortest Road to the Coldest Aisle</h2>
-            <p>Milk Trail ranks dairy sellers by the real road you will drive or walk.</p>
+            <h2>Fresh Dairy, Close to You</h2>
+            <p>Find Trusted Dairy Sellers Near Your Location</p>
           </div>
         </aside>
         <div className="auth-form-side">
@@ -67,8 +67,8 @@ export function LoginPage() {
     event.preventDefault();
     if (busy) return;
     const next: Record<string, string> = {};
-    if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a valid email address';
-    if (!password) next.password = 'Enter your password';
+    if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a Valid Email Address';
+    if (!password) next.password = 'Enter Your Password';
     set_errors(next);
     set_failure(null);
     if (Object.keys(next).length > 0) return;
@@ -85,13 +85,13 @@ export function LoginPage() {
   };
 
   return (
-    <AuthLayout title="Welcome Back" subtitle="Sign in to save stores and leave reviews." footer={<>New here? <Link to="/register">Create an Account</Link></>}>
+    <AuthLayout title="Welcome Back" subtitle="Sign In to Save Stores and Leave Reviews" footer={<>New to Milk Trail? <Link to="/register">Create an Account</Link></>}>
       <form onSubmit={submit} noValidate className="auth-form">
         {failure && <Banner kind="error">{failure}</Banner>}
         <TextField label="Email" type="email" value={email} onChange={event => set_email(event.target.value)} error={errors.email} autoComplete="email" maxLength={160} />
         <PasswordField label="Password" value={password} on_change={set_password} error={errors.password} autocomplete="current-password" />
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-          {busy && <Spinner label="Signing in" />}
+          {busy && <Spinner label="Signing In" />}
           Sign In
         </button>
       </form>
@@ -114,10 +114,10 @@ export function RegisterPage() {
     event.preventDefault();
     if (busy) return;
     const next: Record<string, string> = {};
-    if (name.trim().length < 2) next.name = 'Name must be at least 2 characters';
-    if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a valid email address';
-    if (password.length < 8) next.password = 'Use at least 8 characters';
-    else if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) next.password = 'Include an uppercase letter, a lowercase letter and a number';
+    if (name.trim().length < 2) next.name = 'Name Must Be at Least 2 Characters';
+    if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a Valid Email Address';
+    if (password.length < 8) next.password = 'Use at Least 8 Characters';
+    else if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) next.password = 'Include an Uppercase Letter, a Lowercase Letter and a Number';
     set_errors(next);
     set_failure(null);
     if (Object.keys(next).length > 0) return;
@@ -134,7 +134,7 @@ export function RegisterPage() {
   };
 
   return (
-    <AuthLayout title="Create Your Account" subtitle="Save the stores you trust and rate what you buy." footer={<>Already have an account? <Link to="/login">Sign in</Link></>}>
+    <AuthLayout title="Create Your Account" subtitle="Save Trusted Stores and Rate Your Purchases" footer={<>Already Have an Account? <Link to="/login">Sign In</Link></>}>
       <form onSubmit={submit} noValidate className="auth-form">
         {failure && <Banner kind="error">{failure}</Banner>}
         <TextField label="Full Name" value={name} onChange={event => set_name(event.target.value)} error={errors.name} autoComplete="name" maxLength={80} />
