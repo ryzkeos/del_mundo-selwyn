@@ -12,9 +12,9 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 
 export function validatePassword(password: string): { valid: boolean; errors: string[] } {
   const errors: string[] = [];
-  if (password.length < 8) errors.push('Password must be at least 8 characters');
-  if (!/[A-Z]/.test(password)) errors.push('Password must contain an uppercase letter');
-  if (!/[a-z]/.test(password)) errors.push('Password must contain a lowercase letter');
-  if (!/[0-9]/.test(password)) errors.push('Password must contain a number');
+  if (password.length < 8) errors.push('Password Must Be at Least 8 Characters');
+  if (!/[A-Z]/.test(password)) errors.push('Password Must Contain an Uppercase Letter');
+  if (!/[a-z]/.test(password)) errors.push('Password Must Contain a Lowercase Letter');
+  if (!/[0-9]/.test(password)) errors.push('Password Must Contain a Number');
   return { valid: errors.length === 0, errors };
 }

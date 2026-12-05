@@ -13,8 +13,8 @@ import { hashPassword, validatePassword, verifyPassword } from '../utils/passwor
 
 const router = Router();
 
-const email = z.string().trim().toLowerCase().email('Enter a valid email address').max(160);
-const name = z.string().trim().min(2, 'Name must be at least 2 characters').max(80);
+const email = z.string().trim().toLowerCase().email('Enter a Valid Email Address').max(160);
+const name = z.string().trim().min(2, 'Name Must Be at Least 2 Characters').max(80);
 
 function set_session(res: Response, user: UserRow) {
   const token = generateToken({ id: user.id, email: user.email, name: user.name, role: user.role });
@@ -32,7 +32,7 @@ router.post('/register', validateBody(z.object({ name, email, password: z.string
   const check = validatePassword(password);
   if (!check.valid) throw new AppError('WEAK_PASSWORD', check.errors[0], 400, { password: check.errors[0] });
   if (db.prepare('SELECT 1 FROM users WHERE email = ?').get(address)) {
-    throw new AppError('EMAIL_TAKEN', 'An account with this email already exists', 409, { email: 'This email is already registered' });
+    throw new AppError('EMAIL_TAKEN', 'An Account With This Email Already Exists', 409, { email: 'This Email Is Already Registered' });
   }
   const id = uuidv4();
   db.prepare('INSERT INTO users (id, email, password_hash, name, role) VALUES (?, ?, ?, ?, ?)').run(id, address, await hashPassword(password), full_name, 'buyer');
@@ -44,8 +44,8 @@ router.post('/register', validateBody(z.object({ name, email, password: z.string
 router.post('/login', validateBody(z.object({ email, password: z.string().min(1).max(100) })), async (req, res) => {
   const row = db.prepare('SELECT * FROM users WHERE email = ?').get(req.body.email) as UserRow | undefined;
   const valid = row ? await verifyPassword(req.body.password, row.password_hash) : false;
-  if (!row || !valid) throw new AppError('INVALID_CREDENTIALS', 'Email or password is incorrect', 401);
-  if (!row.is_active) throw new AppError('ACCOUNT_DISABLED', 'This account has been disabled', 403);
+  if (!row || !valid) throw new AppError('INVALID_CREDENTIALS', 'Email or Password Is Incorrect', 401);
+  if (!row.is_active) throw new AppError('ACCOUNT_DISABLED', 'This Account Has Been Disabled', 403);
   set_session(res, row);
   res.json({ user: map_user(row) });
 });

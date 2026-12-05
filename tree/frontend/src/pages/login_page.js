@@ -30,9 +30,9 @@ export function mount_login_page(container) {
   container.replaceChildren(
     auth_card({
       title: 'Welcome Back',
-      subtitle: 'Log in to follow the dairy pathway.',
+      subtitle: 'Log In to Your Account',
       form,
-      footer: ['No account yet? ', h('a', { href: '/signup', data_link: true }, 'Create One')]
+      footer: ['New to Dairy Pathway? ', h('a', { href: '/signup', data_link: true }, 'Create an Account')]
     })
   );
   email.input.focus();

@@ -28,7 +28,7 @@ export function AppHeader() {
           Dairy Dock
         </Link>
         <nav className="header_nav" aria-label="Main">
-          <NavLink to="/browse">Board</NavLink>
+          <NavLink to="/browse">Home</NavLink>
           <NavLink to="/summary">Summary</NavLink>
           <NavLink to="/watch">Expiry Watch</NavLink>
         </nav>

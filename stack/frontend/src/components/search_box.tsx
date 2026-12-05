@@ -23,8 +23,8 @@ export function SearchBox() {
         value={value}
         maxLength={100}
         autoComplete="off"
-        placeholder="Search Foods"
-        aria-label="Search categories, brands and products"
+        placeholder="Search Products"
+        aria-label="Search Categories, Brands and Products"
         onChange={(event) => set_value(event.target.value)}
       />
       <button type="submit" className="search_submit" aria-label="Search" disabled={value.trim().length < 2}>

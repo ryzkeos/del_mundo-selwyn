@@ -41,15 +41,15 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
   const validate = (): FieldErrors => {
     const found: FieldErrors = {};
-    if (is_signup && !name.trim()) found.name = 'Enter your name.';
-    else if (is_signup && name.trim().length > 50) found.name = 'Use at most 50 characters.';
-    if (!email.trim()) found.email = 'Enter your email address.';
-    else if (!EMAIL_PATTERN.test(email.trim())) found.email = 'Enter a valid email address.';
-    if (!password) found.password = 'Enter your password.';
+    if (is_signup && !name.trim()) found.name = 'Enter Your Name';
+    else if (is_signup && name.trim().length > 50) found.name = 'Use at Most 50 Characters';
+    if (!email.trim()) found.email = 'Enter Your Email Address';
+    else if (!EMAIL_PATTERN.test(email.trim())) found.email = 'Enter a Valid Email Address';
+    if (!password) found.password = 'Enter Your Password';
     else if (is_signup && password.length < MIN_PASSWORD_LENGTH) {
       found.password = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
     }
-    if (is_signup && password && confirm !== password) found.confirm = 'The passwords do not match.';
+    if (is_signup && password && confirm !== password) found.confirm = 'The Passwords Do Not Match';
     return found;
   };
 
@@ -81,7 +81,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
         message={`You are signed in as ${user.name || user.email}.`}
         action={
           <Link to="/browse" className="button button_primary">
-            Go to Genres
+            Go to Products
           </Link>
         }
       />
@@ -94,8 +94,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
       <p className="page_subtitle">
         {format_text(
           is_signup
-            ? 'Sign up with your email and a password. Browsing never needs an account.'
-            : 'Log in with your email and password.',
+            ? 'Create an Account to Get Started'
+            : 'Log In to Your Account',
         )}
       </p>
       {is_signup && (
@@ -143,7 +143,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
         {is_submitting ? (is_signup ? 'Creating Account…' : 'Logging In…') : is_signup ? 'Create Account' : 'Log In'}
       </button>
       <p className="auth_switch">
-        {is_signup ? 'Already have an account?' : 'New here?'}{' '}
+        {is_signup ? 'Already Have an Account?' : 'New to Dairy Dock?'}{' '}
         <Link to={is_signup ? '/login' : '/signup'}>{is_signup ? 'Log In' : 'Sign Up'}</Link>
       </p>
       {is_help_open && (
