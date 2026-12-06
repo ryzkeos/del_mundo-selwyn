@@ -2,7 +2,6 @@ import { useRef, type KeyboardEvent } from 'react';
 import { address } from '../lib/format';
 import { layout_options } from '../lib/slide_form';
 import type { Slide } from '../lib/types';
-import { Icon } from './icons';
 
 interface NodeChainProps {
   slides: Slide[];
@@ -12,11 +11,11 @@ interface NodeChainProps {
 }
 
 export function NodeChain({ slides, selected_id, flash_id, onSelect }: NodeChainProps) {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLOListElement>(null);
 
-  const on_key = (event: KeyboardEvent<HTMLDivElement>) => {
+  const on_key = (event: KeyboardEvent<HTMLOListElement>) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;
-    const nodes = Array.from(root.current?.querySelectorAll<HTMLElement>('button.node') ?? []);
+    const nodes = Array.from(root.current?.querySelectorAll<HTMLElement>('button.ll_node') ?? []);
     const index = nodes.indexOf(document.activeElement as HTMLElement);
     if (index === -1) return;
     event.preventDefault();
@@ -26,42 +25,40 @@ export function NodeChain({ slides, selected_id, flash_id, onSelect }: NodeChain
   };
 
   return (
-    <div className="chain" ref={root} role="list" aria-label="Linked Slides" onKeyDown={on_key}>
-      {slides.map((slide, index) => (
-        <div key={slide.id} className="chain_item" role="listitem">
-          <button
-            type="button"
-            className={`node accent_${slide.accent}${selected_id === slide.id ? ' is_selected' : ''}${flash_id === slide.id ? ' is_flash' : ''}`}
-            aria-pressed={selected_id === slide.id}
-            onClick={() => onSelect(slide.id)}
-            aria-label={`${slide.title}, address ${address(slide.id)}, position ${index + 1} of ${slides.length}, next ${address(slide.next_id)}`}
-          >
-            <span className="node_top">
-              <span className="node_address">{address(slide.id)}</span>
-              <span className="node_position">Slide {index + 1}</span>
-            </span>
-            <span className="node_title" title={slide.title}>
-              {slide.title}
-            </span>
-            <span className="node_kind">
-              <span className="node_dot" aria-hidden="true" />
-              {layout_options.find((option) => option.value === slide.layout)?.label ?? slide.layout}
-            </span>
-            <span className="node_next">
-              <span>Next</span>
-              <span className="node_arrow" aria-hidden="true">
-                <Icon name="arrow_right" size={14} />
+    <div className="ll_scroll">
+      <ol className="ll_chain" ref={root} aria-label="Linked Slides" onKeyDown={on_key}>
+        <li className="ll_item">
+          <span className="ll_tag ll_tag_head">Head</span>
+          <span className="ll_wire" aria-hidden="true" />
+        </li>
+        {slides.map((slide, index) => (
+          <li key={slide.id} className="ll_item">
+            <button
+              type="button"
+              className={`ll_node accent_${slide.accent}${selected_id === slide.id ? ' is_selected' : ''}${flash_id === slide.id ? ' is_flash' : ''}`}
+              aria-pressed={selected_id === slide.id}
+              onClick={() => onSelect(slide.id)}
+              aria-label={`${slide.title}, address ${address(slide.id)}, position ${index + 1} of ${slides.length}, next ${address(slide.next_id)}`}
+            >
+              <span className="ll_data">
+                <span className="ll_addr">{address(slide.id)}</span>
+                <span className="ll_title" title={slide.title}>
+                  {slide.title}
+                </span>
+                <span className="ll_kind">{layout_options.find((option) => option.value === slide.layout)?.label ?? slide.layout}</span>
               </span>
-              <strong>{address(slide.next_id)}</strong>
-            </span>
-          </button>
-          {index < slides.length - 1 ? (
-            <span className="chain_link" aria-hidden="true">
-              <Icon name="arrow_right" size={22} />
-            </span>
-          ) : null}
-        </div>
-      ))}
+              <span className="ll_ptr">
+                <span className="ll_ptr_dot" aria-hidden="true" />
+                <span className="ll_ptr_val">{address(slide.next_id)}</span>
+              </span>
+            </button>
+            <span className="ll_wire" aria-hidden="true" />
+          </li>
+        ))}
+        <li className="ll_item">
+          <span className="ll_tag ll_tag_null">NULL</span>
+        </li>
+      </ol>
     </div>
   );
 }

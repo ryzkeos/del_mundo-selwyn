@@ -10,7 +10,7 @@ import { ChainSkeleton, Skeleton, StatePanel } from '../components/state_panel';
 import { use_ui } from '../context/ui_context';
 import { use_workspace } from '../context/workspace_context';
 import { api, error_message } from '../lib/api';
-import { plural } from '../lib/format';
+import { address, plural } from '../lib/format';
 import { use_router } from '../lib/router';
 import { body_from_form, form_from_slide, preview_from_form, same_form, validate_form, type FormErrors, type SlideForm } from '../lib/slide_form';
 import type { DeckPayload, MutationPayload } from '../lib/types';
@@ -89,7 +89,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
     set_errors({});
     set_editing(true);
     window.setTimeout(() => {
-      const form_box = document.querySelector<HTMLElement>('.editor_form');
+      const form_box = document.querySelector<HTMLElement>('.ed_form');
       form_box?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       form_box?.querySelector<HTMLElement>('input, textarea, select')?.focus({ preventScroll: true });
     }, 60);
@@ -107,7 +107,7 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
       const found = validate_form(form);
       set_errors(found);
       if (Object.keys(found).length > 0) {
-        window.setTimeout(() => document.querySelector<HTMLElement>('.editor_form [aria-invalid="true"]')?.focus(), 0);
+        window.setTimeout(() => document.querySelector<HTMLElement>('.ed_form [aria-invalid="true"]')?.focus(), 0);
         return;
       }
       const result = await api.update_slide(selected.id, body_from_form(form));
@@ -189,15 +189,15 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
   const none_selected_reason = 'Select A Slide First';
 
   return (
-    <section className="panel" aria-labelledby="deck_title">
-      <header className="panel_head">
-        <div className="panel_heading">
-          <h1 id="deck_title" className="panel_title">
+    <section className="ed" aria-labelledby="deck_title">
+      <header className="ed_head">
+        <div className="ed_heading">
+          <h1 id="deck_title" className="ed_title">
             {deck.title}
           </h1>
-          <p className="panel_sub">{deck.subtitle || 'No Subtitle'}</p>
+          <p className="ed_sub">{deck.subtitle || 'No Subtitle'}</p>
         </div>
-        <div className="panel_tools">
+        <div className="ed_tools">
           <IconButton icon="edit" label="Rename Presentation" onClick={() => set_renaming(true)} />
           <IconButton icon="trash" label="Delete Presentation" onClick={() => void delete_deck()} className="icon_danger" />
         </div>
@@ -212,62 +212,80 @@ function EditorReady({ payload }: { payload: DeckPayload }) {
         </div>
       )}
 
-      {slides.length === 0 ? (
-        <StatePanel kind="empty" title="Head Points To NULL" message="This list has no slides yet. The first slide you add becomes the head." action={<Button variant="primary" icon="plus" onClick={() => set_adding(true)}>Add The First Slide</Button>} />
-      ) : (
-        <NodeChain slides={slides} selected_id={selected_id} flash_id={flash_id} onSelect={(id) => void choose(id)} />
-      )}
-
-      <div className="action_bar" role="group" aria-label="Slide Actions">
-        <Button variant="primary" icon="plus" onClick={() => set_adding(true)} disabled={busy !== null}>
-          Add
-        </Button>
-        <Button icon="save" onClick={() => void save()} disabled={!editing} loading={busy === 'save'} loading_label="Saving..." title={!editing ? 'Press Edit First' : undefined}>
-          Save
-        </Button>
-        <Button icon="edit" onClick={start_edit} disabled={!selected || editing || busy !== null} title={!selected ? none_selected_reason : undefined}>
-          Edit
-        </Button>
-        <Button variant="danger" icon="trash" onClick={() => void remove()} disabled={!selected || busy !== null} title={!selected ? none_selected_reason : undefined}>
-          Delete
-        </Button>
-      </div>
-      <div className="action_bar action_bar_quiet" role="group" aria-label="List Actions">
-        <Button icon="chevron_left" onClick={() => void move_earlier()} disabled={!selected || index < 1 || busy !== null} title={!selected ? none_selected_reason : undefined}>
-          Move Earlier
-        </Button>
-        <Button icon="chevron_right" onClick={() => void move_later()} disabled={!selected || index === slides.length - 1 || busy !== null} title={!selected ? none_selected_reason : undefined}>
-          Move Later
-        </Button>
-        <Button icon="reverse" onClick={() => void reverse()} disabled={slides.length < 2 || busy !== null} title={slides.length < 2 ? 'Needs At Least Two Slides' : undefined}>
-          Reverse List
-        </Button>
-      </div>
-      {!selected && slides.length > 0 ? <p className="action_hint">Select A Slide In The Chain To Edit, Move Or Delete It.</p> : null}
-
-      <div className="editor_split">
-        <div className="editor_preview">
-          <h3 className="section_title">{editing ? 'Live Preview' : 'Preview'}</h3>
-          {preview ? <SlideStage slide={preview} /> : <div className="stage_placeholder">Pick A Slide To Preview It Here.</div>}
+      <div className="ed_list">
+        <div className="ed_list_bar" role="group" aria-label="List Actions">
+          <p className="ed_count">{plural(slides.length, 'node')} in the chain</p>
+          <div className="ed_list_tools">
+            <Button icon="reverse" onClick={() => void reverse()} disabled={slides.length < 2 || busy !== null} title={slides.length < 2 ? 'Needs At Least Two Slides' : undefined}>
+              Reverse List
+            </Button>
+            <Button variant="primary" icon="plus" onClick={() => set_adding(true)} disabled={busy !== null}>
+              Add Slide
+            </Button>
+          </div>
         </div>
-        <div className="editor_form">
-          <h3 className="section_title">Slide Details</h3>
-          {editing && form ? (
-            <SlideFormFields form={form} errors={errors} disabled={busy === 'save'} onChange={(patch) => set_form((current) => (current ? { ...current, ...patch } : current))} />
+        {slides.length === 0 ? (
+          <StatePanel kind="empty" title="Head Points To NULL" message="This list has no slides yet. The first slide you add becomes the head." action={<Button variant="primary" icon="plus" onClick={() => set_adding(true)}>Add The First Slide</Button>} />
+        ) : (
+          <NodeChain slides={slides} selected_id={selected_id} flash_id={flash_id} onSelect={(id) => void choose(id)} />
+        )}
+      </div>
+
+      <div className="ed_bench">
+        <div className="ed_view">
+          <h2 className="ed_label">{editing ? 'Live Preview' : 'Preview'}</h2>
+          {preview ? <SlideStage slide={preview} /> : <div className="ed_empty ed_empty_stage">Pick a node in the chain to see its slide.</div>}
+        </div>
+        <aside className="ed_inspect" aria-label="Selected Node">
+          <h2 className="ed_label">Selected Node</h2>
+          {selected ? (
+            <dl className="ed_readout">
+              <div>
+                <dt>Address</dt>
+                <dd>{address(selected.id)}</dd>
+              </div>
+              <div>
+                <dt>Position</dt>
+                <dd>
+                  {index + 1} of {slides.length}
+                </dd>
+              </div>
+              <div>
+                <dt>Next</dt>
+                <dd>{address(selected.next_id)}</dd>
+              </div>
+            </dl>
           ) : (
-            <p className="editor_note">{selected ? 'Press Edit To Change This Slide.' : 'The Editor Opens When You Select A Slide And Press Edit.'}</p>
+            <p className="ed_empty">{slides.length === 0 ? 'Add a slide to start the chain.' : 'Nothing selected. Pick a node to edit, move or delete it.'}</p>
           )}
+          <div className="ed_actions" role="group" aria-label="Slide Actions">
+            <Button icon="edit" onClick={start_edit} disabled={!selected || editing || busy !== null} title={!selected ? none_selected_reason : undefined}>
+              Edit
+            </Button>
+            <Button icon="chevron_left" onClick={() => void move_earlier()} disabled={!selected || index < 1 || busy !== null} title={!selected ? none_selected_reason : undefined}>
+              Move Earlier
+            </Button>
+            <Button icon="chevron_right" onClick={() => void move_later()} disabled={!selected || index === slides.length - 1 || busy !== null} title={!selected ? none_selected_reason : undefined}>
+              Move Later
+            </Button>
+            <Button variant="danger" icon="trash" onClick={() => void remove()} disabled={!selected || busy !== null} title={!selected ? none_selected_reason : undefined}>
+              Delete
+            </Button>
+          </div>
           {editing && form ? (
-            <div className="form_actions">
-              <Button variant="primary" icon="save" onClick={() => void save()} loading={busy === 'save'} loading_label="Saving...">
-                Save
-              </Button>
-              <Button onClick={cancel_edit} disabled={busy === 'save'}>
-                Cancel
-              </Button>
+            <div className="ed_form">
+              <SlideFormFields form={form} errors={errors} disabled={busy === 'save'} onChange={(patch) => set_form((current) => (current ? { ...current, ...patch } : current))} />
+              <div className="form_actions">
+                <Button variant="primary" icon="save" onClick={() => void save()} loading={busy === 'save'} loading_label="Saving...">
+                  Save
+                </Button>
+                <Button onClick={cancel_edit} disabled={busy === 'save'}>
+                  Cancel
+                </Button>
+              </div>
             </div>
           ) : null}
-        </div>
+        </aside>
       </div>
 
       {adding ? <AddSlideDialog deck={deck} selected_id={selected?.id ?? null} selected_title={selected?.title ?? null} onClose={() => set_adding(false)} onAdded={added} /> : null}
@@ -290,7 +308,7 @@ export function EditorView() {
   const { deck, reload_deck } = use_workspace();
   if (deck.status === 'loading') {
     return (
-      <section className="panel" aria-busy="true">
+      <section className="ed" aria-busy="true">
         <Skeleton height="2.2rem" width="40%" />
         <Skeleton height="1.2rem" width="25%" />
         <ChainSkeleton />
@@ -299,7 +317,7 @@ export function EditorView() {
   }
   if (deck.status === 'error') {
     return (
-      <section className="panel">
+      <section className="ed">
         <StatePanel kind="error" title="Could Not Load This Presentation" message={deck.message} action={<Button variant="primary" onClick={() => void reload_deck()}>Try Again</Button>} />
       </section>
     );
