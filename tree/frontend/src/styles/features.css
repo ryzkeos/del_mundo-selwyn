@@ -632,28 +632,11 @@
   font-size: var(--text_caption);
 }
 
-.path_ok {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space_1);
-  width: 4.5rem;
-  border: 2px solid var(--success);
-  border-radius: 50%;
-  aspect-ratio: 1;
-  align-self: center;
-  color: var(--success);
-  font-weight: 800;
-  animation: strip_in 0.3s ease-out both;
-}
-
 @keyframes strip_in {
   from { opacity: 0; transform: translateX(0.75rem); }
   to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .path_card, .path_ok { animation: none; transition: none; }
+  .path_card { animation: none; transition: none; }
 }

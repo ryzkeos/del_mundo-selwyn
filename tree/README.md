@@ -40,3 +40,7 @@ Backend and frontend patterns reused from the SafeSteps tree project. Product da
 - Information cards for each level of the chosen path
 - Admin and user roles, tree editing, saved pathways and supplier contacts
 - Dark and light themes, mobile first layout
+
+### v0.1.1
+
+- Removed the OK badge at the end of the pathway strip.

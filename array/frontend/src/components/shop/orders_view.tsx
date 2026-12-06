@@ -75,7 +75,7 @@ export function OrdersView({ admin }: { admin: boolean }) {
                     {admin && <td data-align="left" title={`${order.customer_name}, ${order.contact_number}`}>{order.customer_name}</td>}
                     <td>{order.item_count}</td>
                     <td>{format_money(order.total_cents)}</td>
-                    <td><Row justify="center"><span>{order.payment_method === "cod" ? "COD" : "Online"}</span><StatusTag status={order.payment_status} /></Row></td>
+                    <td>{order.payment_method === "cod" ? "COD" : "Online"}</td>
                     <td><StatusTag status={order.status} /></td>
                     <td>{format_datetime(order.created_at)}</td>
                     <td><Row justify="center"><IconButton icon="eye" label="View Order" onClick={() => open(order)} />{next && <IconButton icon={next.icon} label={`${next.label} Order`} className="icon_button_primary" disabled={busy} onClick={() => act(order, next.status)} />}{can_cancel && <IconButton icon="close" label="Cancel Order" danger onClick={() => set_cancel(order)} />}</Row></td>

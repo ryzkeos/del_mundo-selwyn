@@ -18,7 +18,6 @@ export function create_path_strip({ model, state, on_select }) {
     const items = path.map((node, index) => {
       const info = kind_info(node.kind);
       const last = index === path.length - 1;
-      const done = node.kind === 'summary';
       const card = h(
         'button',
         { type: 'button', class: `path_card ${level_class(info.level)}${last ? ' is_current' : ''}`, title: node_name(node), 'aria-current': last ? 'step' : null, on: { click: () => on_select(node.id) } },
@@ -26,7 +25,7 @@ export function create_path_strip({ model, state, on_select }) {
         h('span', { class: 'path_card_name' }, node_name(node)),
         snippet(node) ? h('span', { class: 'path_card_info' }, snippet(node)) : null
       );
-      return h('li', { class: 'path_strip_item' }, card, done ? h('span', { class: 'path_ok', 'aria-label': 'Pathway complete' }, icon('check'), 'OK') : null);
+      return h('li', { class: 'path_strip_item' }, card);
     });
     replace_children(list, ...items);
     const current = list.querySelector('.is_current');

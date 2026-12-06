@@ -28,3 +28,7 @@ Published: 2026-12-02
 ### v0.1.1 (2026-12-07)
 
 - The actions on the orders tab are icon buttons.
+
+### v0.1.2 (2026-12-07)
+
+- The payment column of the orders tab shows only the payment method.
