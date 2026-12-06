@@ -36,3 +36,7 @@ Published: 2026-12-02
 ### v0.1.3 (2026-12-07)
 
 - Moved the colors to the warm cream and gold theme used on the other systems.
+
+### v0.1.4 (2026-12-07)
+
+- Browser tab and home screen icons use the cream and gold theme.

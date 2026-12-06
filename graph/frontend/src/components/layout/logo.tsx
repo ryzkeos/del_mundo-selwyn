@@ -7,7 +7,7 @@ export function Logo({ size = 32 }: { size?: number }) {
       </g>
       <circle cx="9" cy="21" r="2.4" fill="var(--color-primary-text)" />
       <circle cx="16" cy="11" r="2.4" fill="var(--color-primary-text)" />
-      <circle cx="23" cy="21" r="2.4" fill="var(--color-route)" />
+      <circle cx="23" cy="21" r="2.2" fill="none" stroke="var(--color-primary-text)" strokeWidth="1.8" />
     </svg>
   );
 }
