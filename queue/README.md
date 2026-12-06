@@ -22,7 +22,7 @@ Once every station has finished its part, the order moves to the dock and the cu
 4. When all stations are done the T.N. appears On Dock. Staff press Claim when the customer arrives.
 5. The admin logs in to read sales, manage products and categories, and assign staff to stations.
 
-Setup, seed commands and ports are in [INSTALLATION.md](INSTALLATION.md).
+Setup, seed commands and ports are in [INSTALLATION.md](../docs/queue/INSTALLATION.md).
 
 ## Credits
 
