@@ -29,3 +29,8 @@ Setup, seed commands and ports are in [INSTALLATION.md](../docs/queue/INSTALLATI
 Author: ryzkeos
 Published: December 2, 2026
 Built with Next.js, React, TypeScript, Fastify, SQLite and Zod. Products, names and numbers in the sample data are made up.
+
+## Version History
+
+- v0.1.1: footer stays at the bottom of the screen on short pages
+- v0.1.0: first release

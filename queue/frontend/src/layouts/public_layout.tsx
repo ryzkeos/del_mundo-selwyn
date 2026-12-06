@@ -14,7 +14,7 @@ export function PublicLayout({ children, wide = false }: { children: ReactNode; 
   const { count } = use_cart();
   const router = useRouter();
   return (
-    <>
+    <div className="site_shell">
       <a href="#main" className="skip_link">Skip to Content</a>
       <header className="shop_header">
         <div className="shop_header_inner">
@@ -42,6 +42,6 @@ export function PublicLayout({ children, wide = false }: { children: ReactNode; 
         <span className="muted">{format_text("Fresh dairy, ready for pickup.")}</span>
         <Link href="/login" className="muted">{format_text("Admin")}</Link>
       </footer>
-    </>
+    </div>
   );
 }
