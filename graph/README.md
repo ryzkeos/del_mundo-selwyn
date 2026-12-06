@@ -55,3 +55,4 @@ Map data: OpenStreetMap contributors
 ## Version history
 
 - v0.1: first release with the shopping list finder, per item road ranking and routes, seller registration and self service, reviews, saved stores and the admin area.
+- v0.1.1: moved the colors to the warm cream and gold theme used on the other systems.

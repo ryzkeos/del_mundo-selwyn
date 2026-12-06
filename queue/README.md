@@ -32,6 +32,7 @@ Built with Next.js, React, TypeScript, Fastify, SQLite and Zod. Products, names 
 
 ## Version History
 
+- v0.1.3: moved the colors to the warm cream and gold theme used on the other systems
 - v0.1.2: queue board header has a dashboard link, removed the footer admin link
 - v0.1.1: footer stays at the bottom of the screen on short pages
 - v0.1.0: first release

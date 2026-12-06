@@ -8,27 +8,27 @@
   --z_header: 40; --z_menu: 50; --z_modal: 60; --z_popover: 65; --z_toast: 70;
   --popover_min: 17rem; --day_max: 2.5rem; --card_basis: 22rem; --stat_basis: 11rem; --stat_basis_small: 9.5rem;
   --table_min: 14rem; --table_max: 30rem; --avatar_sm: 2rem; --avatar_lg: 7rem; --avatar_xl: 10rem; --login_card: 28rem; --crop_size: 18rem; --cell_min: 2.75rem; --poster_ratio: 3 / 4; --qr_size: 9rem;
-  --bg: #f4f5f7; --surface: #ffffff; --surface_alt: #eceef2; --field_bg: #ffffff;
-  --text: #15171c; --text_muted: #545b69; --border: #cfd4dd;
-  --accent: #0b5fff; --accent_text: #ffffff;
-  --success: #12703a; --success_bg: #dcf5e6;
-  --warning: #8a5a00; --warning_bg: #fdefc9;
-  --error: #b3261e; --error_bg: #fde3e1;
-  --info: #0b5fff; --info_bg: #e0eaff;
-  --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
-  --overlay: rgb(10 12 16 / 0.55);
+  --bg: #f6efdd; --surface: #fffdf6; --surface_alt: #f7f0de; --field_bg: #fffdf6;
+  --text: #241c0c; --text_muted: #66583a; --border: #e3d8bc;
+  --accent: #8a5a00; --accent_text: #fffaf0;
+  --success: #2d7a2a; --success_bg: #e1f0dc;
+  --warning: #8a5a00; --warning_bg: #f8e8c2;
+  --error: #b4162c; --error_bg: #fbe0e3;
+  --info: #1d5f8a; --info_bg: #dcecf5;
+  --shadow: 0 1.2rem 3rem rgba(70, 48, 8, 0.2);
+  --overlay: rgba(36, 28, 12, 0.5);
   --qr_light: #ffffff; --qr_dark: #000000;
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #0b0c0f; --surface: #14161b; --surface_alt: #1c1f26; --field_bg: #14161b;
-  --text: #eceef3; --text_muted: #a0a7b5; --border: #2c303a;
-  --accent: #6b9bff; --accent_text: #0b0c0f;
-  --success: #62d68f; --success_bg: #10301e;
-  --warning: #f1c15a; --warning_bg: #34290c;
-  --error: #ff8b84; --error_bg: #3a1513;
-  --info: #8db1ff; --info_bg: #142447;
-  --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.6);
-  --overlay: rgb(0 0 0 / 0.7);
+  --bg: #0a0907; --surface: #181510; --surface_alt: #201c15; --field_bg: #181510;
+  --text: #f6efe0; --text_muted: #b9ad94; --border: #302a1f;
+  --accent: #ffd166; --accent_text: #1c1303;
+  --success: #8fd48a; --success_bg: #1c2a17;
+  --warning: #ffcb6b; --warning_bg: #33270c;
+  --error: #ff7a8a; --error_bg: #3a1a1d;
+  --info: #8fc7e8; --info_bg: #142a38;
+  --shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.55);
+  --overlay: rgba(6, 4, 2, 0.74);
   color-scheme: dark;
 }

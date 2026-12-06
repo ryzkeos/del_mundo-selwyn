@@ -44,3 +44,7 @@ Backend and frontend patterns reused from the SafeSteps tree project. Product da
 ### v0.1.1
 
 - Removed the OK badge at the end of the pathway strip.
+
+### v0.1.2
+
+- Moved the colors to the warm cream and gold theme used on the other systems.

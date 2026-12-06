@@ -32,3 +32,7 @@ Published: 2026-12-02
 ### v0.1.2 (2026-12-07)
 
 - The payment column of the orders tab shows only the payment method.
+
+### v0.1.3 (2026-12-07)
+
+- Moved the colors to the warm cream and gold theme used on the other systems.

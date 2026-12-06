@@ -68,7 +68,7 @@
 
 .btn-route {
   background: var(--color-route);
-  color: #fff;
+  color: var(--color-route-text);
 }
 
 .btn-route:hover:not(:disabled) {
