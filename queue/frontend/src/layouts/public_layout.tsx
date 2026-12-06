@@ -5,6 +5,7 @@ import { Icon } from "@/components/common/icon";
 import { IconButton } from "@/components/common/icon_button";
 import { Logo } from "@/components/common/logo";
 import { APP_NAME } from "@/config/app_config";
+import { use_auth } from "@/state/auth_context";
 import { use_cart } from "@/state/cart_context";
 import { use_theme } from "@/state/theme_context";
 import { format_text } from "@/shared/utils/format_text";
@@ -12,6 +13,7 @@ import { format_text } from "@/shared/utils/format_text";
 export function PublicLayout({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   const { theme, toggle } = use_theme();
   const { count } = use_cart();
+  const { user } = use_auth();
   const router = useRouter();
   return (
     <div className="site_shell">
@@ -28,6 +30,7 @@ export function PublicLayout({ children, wide = false }: { children: ReactNode; 
             <Link href="/track" className={router.pathname === "/track" ? "shop_link_active" : ""}>{format_text("Track Order")}</Link>
           </nav>
           <div className="header_tools">
+            <Link href="/home" className="header_link">{format_text(user ? "Dashboard" : "Staff Login")}</Link>
             <IconButton icon={theme === "dark" ? "sun" : "moon"} label={theme === "dark" ? "Use Light Theme" : "Use Dark Theme"} onClick={toggle} />
             <Link href="/order" className="cart_button" aria-label={`Order sheet, ${count} items`}>
               <Icon name="cart" size={20} />
@@ -40,7 +43,6 @@ export function PublicLayout({ children, wide = false }: { children: ReactNode; 
       <main id="main" className={["shop_frame", wide ? "shop_frame_wide" : ""].join(" ")}>{children}</main>
       <footer className="shop_footer">
         <span className="muted">{format_text("Fresh dairy, ready for pickup.")}</span>
-        <Link href="/login" className="muted">{format_text("Admin")}</Link>
       </footer>
     </div>
   );
