@@ -33,3 +33,4 @@ Built with React, TypeScript, Vite, Node.js and SQLite. Product names and prices
 
 - v0.1: first release with auth, editor, memory view, presenter and guide
 - v0.1.1: redesigned the editor tab with a pointer diagram, a node inspector and its own styles
+- v0.1.2: removed the head and NULL boxes from the editor chain

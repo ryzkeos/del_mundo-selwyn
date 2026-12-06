@@ -27,10 +27,6 @@ export function NodeChain({ slides, selected_id, flash_id, onSelect }: NodeChain
   return (
     <div className="ll_scroll">
       <ol className="ll_chain" ref={root} aria-label="Linked Slides" onKeyDown={on_key}>
-        <li className="ll_item">
-          <span className="ll_tag ll_tag_head">Head</span>
-          <span className="ll_wire" aria-hidden="true" />
-        </li>
         {slides.map((slide, index) => (
           <li key={slide.id} className="ll_item">
             <button
@@ -52,12 +48,9 @@ export function NodeChain({ slides, selected_id, flash_id, onSelect }: NodeChain
                 <span className="ll_ptr_val">{address(slide.next_id)}</span>
               </span>
             </button>
-            <span className="ll_wire" aria-hidden="true" />
+            {index < slides.length - 1 ? <span className="ll_wire" aria-hidden="true" /> : null}
           </li>
         ))}
-        <li className="ll_item">
-          <span className="ll_tag ll_tag_null">NULL</span>
-        </li>
       </ol>
     </div>
   );

@@ -84,29 +84,6 @@
   align-items: center;
 }
 
-.ll_tag {
-  display: grid;
-  place-items: center;
-  min-width: 4rem;
-  padding: var(--space_2) var(--space_3);
-  border: 2px solid var(--border_strong);
-  border-radius: var(--radius_s);
-  background: var(--bg_raised);
-  font-family: var(--font_mono);
-  font-size: var(--text_sm);
-  font-weight: 700;
-}
-
-.ll_tag_head {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.ll_tag_null {
-  border-style: dashed;
-  color: var(--text_muted);
-}
-
 .ll_wire {
   position: relative;
   flex: none;
