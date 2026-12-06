@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { Button } from "@/components/common/button";
 import { ConfirmDialog } from "@/components/common/confirm_dialog";
 import { DataBoundary } from "@/components/common/data_boundary";
 import { DetailList } from "@/components/common/detail_list";
@@ -21,7 +20,7 @@ import { format_datetime, format_money } from "@/shared/utils/formatters";
 import type { Order, OrderStatus, Paged } from "@/types/api";
 
 const STATUS_OPTIONS = [{ value: "", label: "All Orders" }, { value: "pending", label: "Pending" }, { value: "preparing", label: "Preparing" }, { value: "delivered", label: "Delivered" }, { value: "cancelled", label: "Cancelled" }];
-const NEXT: Record<string, { status: OrderStatus; label: string } | undefined> = { pending: { status: "preparing", label: "Prepare" }, preparing: { status: "delivered", label: "Deliver" } };
+const NEXT: Record<string, { status: OrderStatus; label: string; icon: string } | undefined> = { pending: { status: "preparing", label: "Prepare", icon: "timer" }, preparing: { status: "delivered", label: "Deliver", icon: "truck" } };
 const PAGE_SIZE = 12;
 
 export function OrdersView({ admin }: { admin: boolean }) {
@@ -79,7 +78,7 @@ export function OrdersView({ admin }: { admin: boolean }) {
                     <td><Row justify="center"><span>{order.payment_method === "cod" ? "COD" : "Online"}</span><StatusTag status={order.payment_status} /></Row></td>
                     <td><StatusTag status={order.status} /></td>
                     <td>{format_datetime(order.created_at)}</td>
-                    <td><Row justify="center"><Button onClick={() => open(order)}>View</Button>{next && <Button variant="primary" loading={busy} onClick={() => act(order, next.status)}>{next.label}</Button>}{can_cancel && <Button variant="danger" onClick={() => set_cancel(order)}>Cancel</Button>}</Row></td>
+                    <td><Row justify="center"><IconButton icon="eye" label="View Order" onClick={() => open(order)} />{next && <IconButton icon={next.icon} label={`${next.label} Order`} className="icon_button_primary" disabled={busy} onClick={() => act(order, next.status)} />}{can_cancel && <IconButton icon="close" label="Cancel Order" danger onClick={() => set_cancel(order)} />}</Row></td>
                   </tr>
                 );
               })}
